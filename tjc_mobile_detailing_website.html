@@ -1,0 +1,321 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --navy: #1a1a2e;
+    --accent: #d1c6c1;
+    --accent-dark: #a89f9a;
+    --accent-light: #f0ebe8;
+    --text: #1a1a1a;
+    --muted: #6b7280;
+    --border: rgba(209,198,193,0.3);
+    --card-bg: #ffffff;
+    --page-bg: #faf8f7;
+  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--page-bg); color: var(--text); }
+
+  nav {
+    background: var(--navy);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: #fff; letter-spacing: 3px; }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 13px; font-weight: 400; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta { background: var(--accent) !important; color: var(--navy) !important; padding: 8px 18px; border-radius: 3px; font-weight: 500 !important; }
+
+  .hero {
+    background: var(--navy);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 80%, rgba(209,198,193,0.06) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(209,198,193,0.1);
+    border: 1px solid rgba(209,198,193,0.25);
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(48px, 8vw, 86px); color: #fff; letter-spacing: 4px; line-height: 1; margin-bottom: 0.5rem; }
+  .hero h1 span { color: var(--accent); }
+  .hero p { color: rgba(255,255,255,0.5); font-size: 15px; max-width: 440px; margin: 1rem auto 2rem; line-height: 1.7; font-weight: 300; }
+  .hero-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: var(--accent); color: var(--navy); padding: 12px 26px; border-radius: 3px; font-weight: 500; font-size: 13px; text-decoration: none; cursor: pointer; border: none; font-family: 'DM Sans', sans-serif; letter-spacing: 0.3px; }
+  .btn-outline { background: transparent; color: rgba(255,255,255,0.7); border: 1px solid rgba(209,198,193,0.2); padding: 12px 26px; border-radius: 3px; font-size: 13px; text-decoration: none; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+
+  .hero-stats { display: flex; justify-content: center; gap: 3rem; margin-top: 4rem; padding-top: 2rem; border-top: 1px solid rgba(209,198,193,0.12); }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 34px; color: var(--accent); letter-spacing: 1px; line-height: 1; }
+  .stat-label { font-size: 10px; color: rgba(255,255,255,0.35); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 4px; }
+
+  section { padding: 4rem 2rem; max-width: 900px; margin: 0 auto; }
+  .section-label { font-size: 10px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent-dark); margin-bottom: 0.4rem; }
+  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: 36px; color: var(--navy); letter-spacing: 1.5px; margin-bottom: 0.4rem; }
+  .section-sub { color: var(--muted); font-size: 14px; font-weight: 300; margin-bottom: 2.5rem; max-width: 460px; line-height: 1.6; }
+
+  .packages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; }
+  .pkg-card { background: var(--card-bg); border: 0.5px solid var(--border); border-radius: 8px; padding: 1.4rem; position: relative; transition: transform 0.2s; }
+  .pkg-card:hover { transform: translateY(-2px); }
+  .pkg-card.featured { border: 1.5px solid var(--accent); }
+  .pkg-badge { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); background: var(--accent); color: var(--navy); font-size: 10px; font-weight: 500; padding: 3px 12px; border-radius: 20px; white-space: nowrap; letter-spacing: 0.5px; }
+
+  .pkg-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-bottom: 1rem; }
+  .pkg-name { font-weight: 500; font-size: 14px; color: var(--navy); margin-bottom: 3px; }
+  .pkg-price { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: var(--navy); letter-spacing: 1px; margin-bottom: 3px; }
+  .pkg-duration { font-size: 11px; color: var(--muted); margin-bottom: 1rem; }
+  .pkg-features { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .pkg-features li { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 7px; }
+  .pkg-features li::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--accent-dark); flex-shrink: 0; }
+  .pkg-book { margin-top: 1.2rem; width: 100%; padding: 9px; border-radius: 4px; border: 0.5px solid var(--border); background: transparent; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; color: var(--navy); cursor: pointer; transition: background 0.15s; }
+  .pkg-book:hover { background: var(--accent-light); }
+  .pkg-card.featured .pkg-book { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .surcharge-note { margin-top: 1rem; padding: 11px 16px; background: var(--accent-light); border: 0.5px solid var(--border); border-left: 3px solid var(--accent); border-radius: 4px; font-size: 12px; color: var(--navy); }
+
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+  .why-card { background: var(--card-bg); border: 0.5px solid var(--border); border-radius: 8px; padding: 1.4rem; }
+  .why-num { font-family: 'Bebas Neue', sans-serif; font-size: 38px; color: var(--accent-light); line-height: 1; margin-bottom: 0.5rem; }
+  .why-title { font-weight: 500; font-size: 13px; color: var(--navy); margin-bottom: 6px; }
+  .why-desc { font-size: 12px; color: var(--muted); line-height: 1.65; font-weight: 300; }
+
+  .area-strip { background: var(--navy); padding: 3rem 2rem; text-align: center; }
+  .area-strip .section-label { color: rgba(209,198,193,0.4); }
+  .area-strip .section-title { color: #fff; }
+  .area-strip .section-sub { color: rgba(255,255,255,0.4); margin: 0.5rem auto 2rem; }
+  .area-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 580px; margin: 0 auto; }
+  .area-tag { background: rgba(209,198,193,0.08); border: 1px solid rgba(209,198,193,0.15); color: rgba(255,255,255,0.65); padding: 6px 14px; border-radius: 20px; font-size: 12px; }
+
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+  @media (max-width: 600px) { .contact-grid { grid-template-columns: 1fr; } .hero-stats { gap: 1.5rem; } .nav-links { display: none; } }
+  .contact-info { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-item { display: flex; align-items: center; gap: 12px; }
+  .contact-icon { width: 36px; height: 36px; border-radius: 6px; background: var(--accent-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .contact-icon svg { width: 15px; height: 15px; stroke: var(--accent-dark); fill: none; stroke-width: 1.8; }
+  .contact-label { font-size: 10px; color: var(--muted); letter-spacing: 0.8px; text-transform: uppercase; }
+  .contact-val { font-size: 13px; font-weight: 500; color: var(--navy); }
+
+  .book-form { background: var(--card-bg); border: 0.5px solid var(--border); border-radius: 8px; padding: 1.4rem; display: flex; flex-direction: column; gap: 10px; }
+  .form-title { font-weight: 500; font-size: 14px; color: var(--navy); margin-bottom: 4px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  input, select, textarea { width: 100%; padding: 9px 11px; border: 0.5px solid var(--border); border-radius: 5px; font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--text); background: var(--page-bg); outline: none; }
+  input:focus, select:focus, textarea:focus { border-color: var(--accent-dark); }
+  textarea { resize: vertical; min-height: 75px; }
+  .form-submit { background: var(--navy); color: #fff; padding: 11px; border-radius: 5px; border: none; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; }
+
+  .divider { height: 1px; background: var(--border); max-width: 900px; margin: 0 auto; }
+
+  .footer { background: var(--navy); padding: 2rem; text-align: center; }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: #fff; letter-spacing: 3px; margin-bottom: 0.4rem; }
+  .footer-logo span { color: var(--accent); }
+  .footer p { font-size: 11px; color: rgba(255,255,255,0.3); }
+</style>
+
+<nav>
+  <div class="nav-logo">TJC <span>DETAILING</span></div>
+  <ul class="nav-links">
+    <li><a href="#">Services</a></li>
+    <li><a href="#">Why us</a></li>
+    <li><a href="#">Service area</a></li>
+    <li><a href="#" class="nav-cta">Book now</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">Gympie & surrounds · Mobile service</div>
+  <h1>TJC MOBILE<br><span>DETAILING</span></h1>
+  <p>Professional mobile car detailing brought to your driveway. Specialists in red dust, heavy mud, and outback grime.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="sendPrompt('I want to book a detail with TJC Mobile Detailing')">Book a detail</button>
+    <button class="btn-outline" onclick="sendPrompt('What packages does TJC Mobile Detailing offer?')">View packages</button>
+  </div>
+  <div class="hero-stats">
+    <div><div class="stat-num">100%</div><div class="stat-label">Mobile service</div></div>
+    <div><div class="stat-num">4WD</div><div class="stat-label">Specialists</div></div>
+    <div><div class="stat-num">QLD</div><div class="stat-label">Red dust experts</div></div>
+  </div>
+</div>
+
+<section>
+  <div class="section-label">What we offer</div>
+  <div class="section-title">Our packages</div>
+  <div class="section-sub">Every service uses professional-grade chemicals. No shortcuts, no cutting corners.</div>
+
+  <div class="packages-grid">
+    <div class="pkg-card">
+      <div class="pkg-dot"></div>
+      <div class="pkg-name">Express wash</div>
+      <div class="pkg-price">$60–$80</div>
+      <div class="pkg-duration">45–60 minutes</div>
+      <ul class="pkg-features">
+        <li>Snow foam pre-wash</li>
+        <li>Two-bucket contact wash</li>
+        <li>Dry & tyre dressing</li>
+      </ul>
+      <button class="pkg-book" onclick="sendPrompt('Tell me more about the TJC Express Wash package')">Learn more</button>
+    </div>
+
+    <div class="pkg-card featured">
+      <div class="pkg-badge">Most popular</div>
+      <div class="pkg-dot"></div>
+      <div class="pkg-name">Full exterior</div>
+      <div class="pkg-price">$120–$160</div>
+      <div class="pkg-duration">90–120 minutes</div>
+      <ul class="pkg-features">
+        <li>Iron decontamination</li>
+        <li>Double foam pass</li>
+        <li>Spray sealant protection</li>
+        <li>Glass & tyre dress</li>
+      </ul>
+      <button class="pkg-book" onclick="sendPrompt('Tell me more about the TJC Full Exterior package')">Learn more</button>
+    </div>
+
+    <div class="pkg-card">
+      <div class="pkg-dot"></div>
+      <div class="pkg-name">Interior deep clean</div>
+      <div class="pkg-price">$150–$200</div>
+      <div class="pkg-duration">90–120 minutes</div>
+      <ul class="pkg-features">
+        <li>Full vacuum</li>
+        <li>APC on all surfaces</li>
+        <li>Interior glass clean</li>
+        <li>Odour elimination</li>
+      </ul>
+      <button class="pkg-book" onclick="sendPrompt('Tell me more about the TJC Interior Deep Clean package')">Learn more</button>
+    </div>
+
+    <div class="pkg-card">
+      <div class="pkg-dot"></div>
+      <div class="pkg-name">Full detail</div>
+      <div class="pkg-price">$250–$350</div>
+      <div class="pkg-duration">3–4 hours</div>
+      <ul class="pkg-features">
+        <li>Complete exterior detail</li>
+        <li>Full interior deep clean</li>
+        <li>Paint protection</li>
+        <li>Best value full service</li>
+      </ul>
+      <button class="pkg-book" onclick="sendPrompt('Tell me more about the TJC Full Detail package')">Learn more</button>
+    </div>
+  </div>
+
+  <div class="surcharge-note">
+    4WD & large ute surcharge: +$30–$50 &nbsp;·&nbsp; Red dust / heavy mud add-on: +$20–$30 &nbsp;·&nbsp; Always quoted upfront before we start.
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section>
+  <div class="section-label">Why TJC</div>
+  <div class="section-title">Built for Gympie conditions</div>
+  <div class="section-sub">We understand what local roads do to a vehicle.</div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-num">01</div>
+      <div class="why-title">Red dust specialists</div>
+      <div class="why-desc">Our wash process is designed for Gympie's silica-rich red clay — the stuff that scratches paint if you wipe it dry.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">02</div>
+      <div class="why-title">We come to you</div>
+      <div class="why-desc">Fully mobile setup. No driving anywhere, no waiting. We work in your driveway while you get on with your day.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">03</div>
+      <div class="why-title">Professional chemicals</div>
+      <div class="why-desc">Koch Chemie, CarPro, and P&S products — the same brands used by professional detailers, not supermarket shelf fillers.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">04</div>
+      <div class="why-title">Honest pricing</div>
+      <div class="why-desc">Surcharges for 4WDs and heavy contamination are always quoted before we start. No surprises when we hand back the keys.</div>
+    </div>
+  </div>
+</section>
+
+<div class="area-strip">
+  <div class="section-label">Where we operate</div>
+  <div class="section-title">Service area</div>
+  <div class="section-sub">Based in Gympie — servicing the wider region</div>
+  <div class="area-tags">
+    <span class="area-tag">Gympie</span>
+    <span class="area-tag">Tin Can Bay</span>
+    <span class="area-tag">Cooloola Cove</span>
+    <span class="area-tag">Rainbow Beach</span>
+    <span class="area-tag">Imbil</span>
+    <span class="area-tag">Kandanga</span>
+    <span class="area-tag">Mary Valley</span>
+    <span class="area-tag">Kilkivan</span>
+  </div>
+</div>
+
+<section>
+  <div class="section-label">Get in touch</div>
+  <div class="section-title">Book a detail</div>
+  <div class="section-sub">Send us a message and we'll get back to you within a few hours.</div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.69 12a19.79 19.79 0 01-3.07-8.67A2 2 0 013.6 1.27h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.91 8.91a16 16 0 006.29 6.29l.91-.91a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+        <div><div class="contact-label">Phone / SMS</div><div class="contact-val">0400 000 000</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div><div class="contact-label">Email</div><div class="contact-val">hello@tjcdetailing.com.au</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><div class="contact-label">Location</div><div class="contact-val">Gympie, QLD 4570</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        <div><div class="contact-label">Hours</div><div class="contact-val">Mon–Sat, 7am–5pm</div></div>
+      </div>
+    </div>
+
+    <div class="book-form">
+      <div class="form-title">Request a booking</div>
+      <div class="form-row">
+        <input type="text" placeholder="Your name" />
+        <input type="tel" placeholder="Phone number" />
+      </div>
+      <select>
+        <option>Select a package</option>
+        <option>Express Wash — $60–$80</option>
+        <option>Full Exterior Detail — $120–$160</option>
+        <option>Interior Deep Clean — $150–$200</option>
+        <option>Full Detail — $250–$350</option>
+      </select>
+      <input type="text" placeholder="Vehicle (e.g. 2019 Toyota Prado)" />
+      <textarea placeholder="Anything we should know? (e.g. heavy red dust, dog hair, specific stains)"></textarea>
+      <button class="form-submit" onclick="sendPrompt('I just submitted a booking request for TJC Mobile Detailing')">Send booking request</button>
+    </div>
+  </div>
+</section>
+
+<div class="footer">
+  <div class="footer-logo">TJC <span>DETAILING</span></div>
+  <p>Mobile car detailing · Gympie, QLD · ABN 00 000 000 000</p>
+</div>
